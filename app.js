@@ -14,7 +14,7 @@ function applyMotion() {
  motionButton.innerHTML = hero.ended ? 'Repetir película <span aria-hidden="true">↻</span>' : motionPaused ? 'Activar movimiento <span aria-hidden="true">▶</span>' : 'Pausar movimiento <span aria-hidden="true">Ⅱ</span>';
  if (motionPaused || document.hidden) {hero.pause(); tour.pause();} else if (!$('#film-dialog').open) {if (!hero.ended && hero.getBoundingClientRect().bottom > 0) playSafe(hero); if(tourRequested) playSafe(tour);}
 }
-motionButton.addEventListener('click',()=> {if(hero.ended){hero.currentTime=0;motionPaused=false;}else{motionPaused=!motionPaused;}applyMotion();});
+motionButton.addEventListener('click',()=> {if(hero.ended){hero.currentTime=0;motionPaused=false;}else{motionPaused=!motionPaused;}applyMotion();if(!motionPaused)playSafe(hero);});
 hero.addEventListener('ended',()=>{motionButton.innerHTML='Repetir película <span aria-hidden="true">↻</span>';});
 hero.addEventListener('timeupdate',()=>{const t=hero.currentTime;$('#hero-scene').textContent=t<4.8||t>hero.duration-4.8?'RECREACIÓN DEL MODELO EN TENERIFE':'GRABACIONES REALES · EN FÁBRICA';});
 reduced.addEventListener('change',e=>{motionPaused=e.matches;applyMotion();});
