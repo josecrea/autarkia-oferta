@@ -25,3 +25,6 @@
 @media(max-width:700px){.hero-price-cta{font-size:.82rem;margin-top:12px;padding:10px 18px}.header .brand small{font-size:.68rem}}
 /* Technical drawing supplied for the 29 m² model. */
 .real-plan{display:block;position:relative;margin:20px 0 16px;background:#fff;border:1px solid var(--line);overflow:hidden}.real-plan img{width:100%;height:auto;object-fit:contain;transition:transform .35s}.real-plan:hover img{transform:scale(1.025)}.plan-open{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:#2c3620;color:white;font-size:.8rem}.plan-open span{font-size:1.2rem}.plan-dimensions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 28px}.plan-dimensions span{font-size:.72rem;color:var(--muted);line-height:1.45}.plan-dimensions b{display:block;font-size:.9rem;color:var(--ink);margin-bottom:5px}@media(max-width:700px){.plan-dimensions{gap:7px}.plan-dimensions b{font-size:.82rem}}
+
+/* 21-dic: cuarta medida (plegada 70 cm) */
+.plan-dimensions{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){.plan-dimensions{grid-template-columns:repeat(4,1fr)}}
