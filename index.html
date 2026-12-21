@@ -67,7 +67,7 @@ h2{font-size:var(--head)}
 /* ---------- portada ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--accent);color:var(--accent-ink)}
 .hero .foto{position:relative;flex:1 1 auto;min-height:52svh;overflow:hidden;background:#1b1a17}
-.hero .foto img{position:absolute;inset:0;object-position:50% 38%}
+.hero .foto img{position:absolute;inset:0;object-position:50% 42%}
 .hero .velo{position:absolute;inset:0 0 auto 0;height:150px;pointer-events:none;/* taste-skill-ignore: velo neutro bajo la barra */background:linear-gradient(to bottom,rgba(12,12,10,.55) 0%,rgba(12,12,10,0) 100%)}
 .hero .txt{width:100%;padding:clamp(20px,3.4vh,36px) var(--m) clamp(18px,3vh,30px);display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:end}
 h1{font-size:clamp(2.25rem,1rem + 4.6vw,5.25rem);line-height:.98;letter-spacing:-.04em;max-width:16ch}
@@ -125,11 +125,13 @@ figcaption{color:var(--muted);margin-top:12px}
 /* cómo llega */
 .llega h2{grid-column:1/8}
 .llega .lead{grid-column:1/7;font-size:var(--lead);line-height:1.34;margin-top:22px;max-width:36ch}
-.et1{grid-column:1/8;margin-top:clamp(48px,6vw,88px)}
-.et1 .figura{aspect-ratio:3/2}
-.et2{grid-column:9/13;margin-top:clamp(-340px,-20vw,-120px)}
-.et2 .figura{aspect-ratio:1}
-.et3{grid-column:4/8;margin-top:clamp(32px,4vw,64px)}
+.et1{grid-column:1/7;margin-top:clamp(48px,6vw,88px)}
+.et2{grid-column:8/13;margin-top:clamp(48px,6vw,88px)}
+.et2 .figura{aspect-ratio:4/3}
+.plegado svg{display:block;width:100%;height:auto}
+.js .plegado .abre{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.142);transition:transform 1.6s var(--out) .3s}
+.js .plegado.in .abre{transform:none}
+.et3{grid-column:3/7;margin-top:clamp(48px,6vw,88px)}
 .et3 .figura{aspect-ratio:4/5}
 .etapa p{margin-top:16px;max-width:30ch;font-size:var(--lead);line-height:1.32}
 .etapa p b{font-weight:500}
@@ -220,11 +222,11 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
 .js .figura[data-s].in img{clip-path:inset(0);transform:none}
 .hero .foto img{animation:deriva 18s ease-out both}
 @keyframes deriva{from{transform:scale(1.06)}to{transform:scale(1)}}
-.js .casa-plano .ala{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.42);transition:transform 1.4s var(--out) .25s}
+.js .casa-plano .ala{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.142);transition:transform 1.4s var(--out) .25s}
 .js .plano.in .casa-plano .ala{transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js [data-r],.js .figura[data-s] img,.casa-plano .ala{transform:none!important;clip-path:none!important;transition:opacity .3s ease!important}
+  .js [data-r],.js .figura[data-s] img,.casa-plano .ala,.js .plegado .abre{transform:none!important;clip-path:none!important;transition:opacity .3s ease!important}
   .hero .foto img{animation:none}
 }
 </style>
@@ -232,7 +234,7 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
 <body>
 
 <header class="hero" id="inicio">
-  <div class="foto"><img src="img/hero.jpg" alt="Casa modular de 29 m² con fachada efecto madera y carpintería negra sobre picón, al atardecer, con el Teide al fondo" width="1536" height="1024" fetchpriority="high"><div class="velo"></div></div>
+  <div class="foto"><img src="img/hero.jpg" alt="Casa modular de 29 m²: módulo central acristalado y dos alas de lamas efecto madera, sobre picón, con el Teide al fondo" width="1536" height="1024" fetchpriority="high"><div class="velo"></div></div>
   <div class="barra">
     <a class="marca" href="https://villasproperties.es/" aria-label="Villa's Properties, web principal">
       <img src="img/villas-logo.png" alt="" width="44" height="44">
@@ -254,33 +256,34 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
       <a class="btn btn-claro" href="https://wa.me/34679325222?text=Hola%2C%20quiero%20el%20cat%C3%A1logo%20de%20la%20casa%20modular%20de%2029%20m%C2%B2%20(oferta%2011.900%20%E2%82%AC)." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir el catálogo por WhatsApp</a>
     </div>
   </div>
-  <span class="pie">Imágenes ilustrativas del modelo</span>
+  <span class="pie">Recreación del modelo real en Tenerife</span>
 </header>
 
 <main>
 <section class="casa rej" id="casa" aria-labelledby="t-casa">
   <div class="intro">
     <h2 id="t-casa" data-r>Una casa entera, lista para colocar</h2>
-    <p data-r style="--i:1">29 m² en una sola pieza, con estructura metálica, aislamiento y grandes ventanas. Para vivir, para invitados o para trabajar con vistas.</p>
+    <p data-r style="--i:1">29 m² en una sola pieza: un módulo central acristalado y dos alas que se despliegan. Para vivir, para invitados o para trabajar con vistas.</p>
   </div>
   <ul class="datos" data-r style="--i:2">
     <li><span>Superficie</span><b>29 m²</b></li>
-    <li><span>Huella exterior</span><b>5,90 × 4,94 m</b></li>
-    <li><span>Oferta de lanzamiento</span><b>11.900 € + IGIC</b></li>
+    <li><span>Abierta</span><b>5,90 × 4,94 m</b></li>
+    <li><span>Altura exterior</span><b>2,48 m</b></li>
   </ul>
   <figure class="ancha">
-    <div class="figura" data-s><img src="img/interior.jpg" alt="Interior de la casa modular: una estancia luminosa con suelo efecto madera, puerta acristalada central y dos ventanas con vistas al paisaje volcánico" width="1536" height="1024" loading="lazy"></div>
-    <figcaption>Por dentro: luz de lado a lado. Cocina y baño se presupuestan aparte.</figcaption>
+    <div class="figura" data-s><img src="img/tres-cuartos.jpg" alt="La casa vista en escorzo: módulo central negro con puerta acristalada y dos alas de lamas efecto madera con ventanas negras" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>Recreación del modelo en una parcela de Tenerife.</figcaption>
   </figure>
   <figure class="par-a">
-    <div class="figura" data-s><img src="img/detalle.jpg" alt="Detalle de la fachada: perfil de acero negro, panel efecto madera y ventana de doble acristalamiento que refleja el Teide" width="1280" height="1600" loading="lazy"></div>
-    <figcaption>Acero, panel efecto madera y doble acristalamiento.</figcaption>
+    <div class="figura" data-s><img src="img/detalle.jpg" alt="Detalle de la fachada: perfil de acero negro, lamas horizontales efecto madera y ventana de dos hojas" width="1024" height="1536" loading="lazy"></div>
+    <figcaption>Acero negro, lamas efecto madera y ventanas de dos hojas.</figcaption>
   </figure>
   <div class="par-b">
     <figure>
-      <div class="figura" data-s><img src="img/casa-teide.jpg" alt="La casa modular vista de frente, sobre picón, con el Teide detrás" width="763" height="470" loading="lazy"></div>
+      <div class="figura" data-s><img src="img/fabrica-frontal.jpg" alt="Foto real de la casa en la fábrica, vista de frente" width="1000" height="720" loading="lazy"></div>
+      <figcaption>Foto real del modelo, en fábrica.</figcaption>
     </figure>
-    <p data-r>Bonita sin el mantenimiento de la madera. Fresca en verano y silenciosa siempre, hecha para el sol y el viento de la isla.</p>
+    <p data-r>Esta es la casa de verdad, antes de embarcar. Bonita sin el mantenimiento de la madera, hecha para el sol y el viento de la isla.</p>
   </div>
 </section>
 
@@ -288,21 +291,21 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
   <h2 id="t-hecha" data-r>De qué está hecha</h2>
   <div class="filas">
     <div class="fila">
-      <div><h3 data-r>Estructura metálica y aislamiento</h3><p data-r style="--i:1">Un marco de acero que se pliega para viajar y paneles con aislamiento.</p></div>
-      <div class="figura" data-s style="--i:1"><img src="img/detalle.jpg" alt="Esquina del marco de acero negro" width="1280" height="1600" loading="lazy" style="object-position:0% 0%"></div>
+      <div><h3 data-r>Estructura de acero galvanizado</h3><p data-r style="--i:1">Marco y subestructura galvanizados, con puntos de izado de fundición.</p></div>
+      <div class="figura" data-s style="--i:1"><img src="img/fabrica-lateral.jpg" alt="Foto real del modelo en fábrica, visto en escorzo" width="1000" height="720" loading="lazy"></div>
     </div>
     <div class="fila">
-      <div><h3 data-r>Ventanas con doble acristalamiento</h3><p data-r style="--i:1">Fresca en verano, silenciosa siempre.</p></div>
-      <div class="figura" data-s style="--i:1"><img src="img/interior.jpg" alt="Puerta acristalada y ventanas vistas desde dentro" width="1536" height="1024" loading="lazy" style="object-position:50% 30%"></div>
+      <div><h3 data-r>Paneles aislantes de 75 mm</h3><p data-r style="--i:1">En paredes y cubierta. Por dentro, techo a 2,30 m.</p></div>
+      <div class="figura" data-s style="--i:1"><img src="img/detalle.jpg" alt="Esquina de la fachada con panel efecto madera" width="1024" height="1536" loading="lazy" style="object-position:20% 20%"></div>
     </div>
     <div class="fila">
-      <div><h3 data-r>Acabado efecto madera</h3><p data-r style="--i:1">El calor de la madera en la fachada, sin su mantenimiento.</p></div>
-      <div class="figura" data-s style="--i:1"><img src="img/noche.jpg" alt="La fachada efecto madera iluminada al anochecer" width="1024" height="1536" loading="lazy" style="object-position:50% 72%"></div>
+      <div><h3 data-r>Ventanas con doble acristalamiento</h3><p data-r style="--i:1">Dos ventanas y una puerta doble acristalada. Fresca en verano, silenciosa siempre.</p></div>
+      <div class="figura" data-s style="--i:1"><img src="img/noche.jpg" alt="La casa con las luces encendidas al anochecer" width="1024" height="1536" loading="lazy" style="object-position:50% 70%"></div>
     </div>
     <div class="fila">
-      <div><h3 data-r>5,90 × 4,94 m de huella</h3><p data-r style="--i:1">Cabe en un rincón de la finca. El dibujo está a escala, con una persona al lado.</p></div>
+      <div><h3 data-r>29 m² a escala</h3><p data-r style="--i:1">Abierta mide 5,90 × 4,94 m. Suelo vinílico de 2 mm sobre tablero de 18 mm resistente a la humedad.</p></div>
       <div class="plano" data-r style="--i:1">
-        <svg viewBox="0 0 840 700" role="img" aria-label="Planta de la casa a escala: 5,90 por 4,94 metros, con una persona como referencia" class="casa-plano">
+        <svg viewBox="0 0 840 700" role="img" aria-label="Planta de la casa a escala: 5,90 por 4,94 metros, con una persona como referencia" class="casa-plano ">
           <rect x="60" y="120" width="590" height="494" fill="#17191a" opacity=".12"/>
           <g class="ala"><rect x="60" y="120" width="590" height="494" fill="#2c3620"/><rect x="76" y="136" width="558" height="462" fill="#eef2ee"/><rect x="265" y="596" width="180" height="20" fill="#b7c8be"/><rect x="130" y="596" width="110" height="20" fill="#b7c8be"/><rect x="470" y="596" width="110" height="20" fill="#b7c8be"/></g>
           <text x="355" y="90" text-anchor="middle" font-family="Switzer,sans-serif" font-size="46" font-weight="500" fill="#17191a">5,90 m</text>
@@ -319,15 +322,26 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
   <h2 id="t-llega" data-r>Cómo llega a tu parcela</h2>
   <p class="lead" data-r style="--i:1">Nos dices dónde está tu parcela, la vemos y te cerramos el presupuesto por escrito, sin sorpresas.</p>
   <figure class="etapa et1">
-    <div class="figura" data-s><img src="img/camion.jpg" alt="La casa plegada viajando sobre un camión por una carretera del sur de Tenerife, junto a plataneras y el mar" width="1536" height="1024" loading="lazy"></div>
-    <p data-r><b>Primero, llega plegada.</b> Viaja cerrada en un camión hasta tu parcela.</p>
+    <div class="plegado" data-r>
+      <svg viewBox="0 0 840 410" role="img" aria-label="Dibujo a escala: plegada mide 5,90 por 0,70 metros; abierta, 5,90 por 4,94 metros">
+        <rect x="40" y="90" width="295" height="35" fill="#2c3620"/>
+        <text x="40" y="60" font-family="Switzer,sans-serif" font-size="30" font-weight="500" fill="#17191a">Plegada</text>
+        <text x="40" y="170" font-family="Switzer,sans-serif" font-size="30" fill="#17191a">5,90 × 0,70 m</text>
+        <rect x="430" y="90" width="295" height="247" fill="#17191a" opacity=".12"/>
+        <g class="abre"><rect x="430" y="90" width="295" height="247" fill="#2c3620"/><rect x="438" y="98" width="279" height="231" fill="#eef2ee"/></g>
+        <text x="430" y="60" font-family="Switzer,sans-serif" font-size="30" font-weight="500" fill="#17191a">Abierta</text>
+        <text x="430" y="382" font-family="Switzer,sans-serif" font-size="30" fill="#17191a">5,90 × 4,94 m</text>
+        <g fill="#17191a" transform="translate(780 249)"><circle cx="0" cy="8" r="8"/><rect x="-12" y="20" width="24" height="68" rx="10"/></g>
+      </svg>
+    </div>
+    <p data-r><b>Primero, llega plegada.</b> Cerrada mide 5,90 × 0,70 m y viaja en un camión.</p>
   </figure>
   <figure class="etapa et2">
-    <div class="figura" data-s><img src="img/despliegue.jpg" alt="Dos operarios despliegan un ala de la casa con ayuda de una grúa, en una parcela con muros de piedra" width="1400" height="1400" loading="lazy"></div>
-    <p data-r><b>Después, se abre en horas.</b> Se despliega sobre el terreno. Sin obra.</p>
+    <div class="figura" data-s><img src="img/fabrica-frontal.jpg" alt="Foto real de la casa abierta, en la fábrica" width="1000" height="720" loading="lazy"></div>
+    <p data-r><b>Después, se abre en horas.</b> Las dos alas se despliegan a los lados del módulo central. Sin obra.</p>
   </figure>
   <figure class="etapa et3">
-    <div class="figura" data-s><img src="img/noche.jpg" alt="La casa ya colocada, con las luces encendidas al anochecer y el Teide al fondo" width="1024" height="1536" loading="lazy"></div>
+    <div class="figura" data-s><img src="img/noche.jpg" alt="Recreación de la casa colocada en una parcela, al anochecer, con el Teide al fondo" width="1024" height="1536" loading="lazy"></div>
     <p data-r><b>Y queda en su sitio.</b> 29 m² colocados en tu parcela, sin años de espera.</p>
   </figure>
 </section>
@@ -349,8 +363,8 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
     <div data-r style="--i:1">
       <h3>Incluido</h3>
       <ul>
-        <li><span>Casa modular de 29 m²<small>5,90 × 4,94 m de huella exterior</small></span><span class="v">Sí</span></li>
-        <li><span>Estructura metálica y aislamiento</span><span class="v">Sí</span></li>
+        <li><span>Casa modular de 29 m²<small>5,90 × 4,94 m abierta</small></span><span class="v">Sí</span></li>
+        <li><span>Estructura galvanizada y paneles de 75 mm</span><span class="v">Sí</span></li>
         <li><span>Ventanas con doble acristalamiento</span><span class="v">Sí</span></li>
         <li><span>Acabado exterior efecto madera</span><span class="v">Sí</span></li>
       </ul>
@@ -398,7 +412,7 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
   </div>
   <div>
     <svg class="marca-g" viewBox="0 0 1000 150" role="img" aria-label="AUTARKIA"><text x="500" y="128" text-anchor="middle" font-size="170" textLength="996" lengthAdjust="spacingAndGlyphs">AUTARKIA</text></svg>
-    <p class="legal">Precios sin IGIC (7 %) salvo que se indique. Oferta sujeta a disponibilidad. Dimensiones aproximadas. Las imágenes son ilustrativas del modelo. Villa's Properties y AUTARKIA son marcas de VILLVERG SOLUCIONES INTEGRALES S.L. · CIF B19430115 · Tenerife.</p>
+    <p class="legal">Precios sin IGIC (7 %) salvo que se indique. Oferta sujeta a disponibilidad. Dimensiones aproximadas. Las imágenes de exterior son recreaciones del modelo en Tenerife; las de fábrica son fotos reales del fabricante. Villa's Properties y AUTARKIA son marcas de VILLVERG SOLUCIONES INTEGRALES S.L. · CIF B19430115 · Tenerife.</p>
   </div>
 </footer>
 
