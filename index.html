@@ -65,27 +65,26 @@ h2{font-size:var(--head)}
 @media(max-width:860px){.barra nav{display:none}}
 
 /* ---------- portada ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#1b1a17;overflow:hidden}
-.hero .foto{position:absolute;inset:0}
-.hero .foto img{object-position:62% 50%}
-.hero .velo{position:absolute;inset:0;/* taste-skill-ignore: velo neutro bajo el texto */background:linear-gradient(to top,rgba(12,12,10,.88) 0%,rgba(12,12,10,.55) 34%,rgba(12,12,10,0) 64%),linear-gradient(to bottom,rgba(12,12,10,.5) 0%,rgba(12,12,10,0) 22%)}
-.hero .txt{position:relative;width:100%;padding:0 var(--m) clamp(28px,5vh,56px);display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end}
-h1{font-size:clamp(2.5rem,1rem + 6.4vw,6.75rem);line-height:.98;letter-spacing:-.04em;max-width:14ch}
-.hero .sub{font-size:var(--lead);line-height:1.32;max-width:34ch;margin-top:clamp(18px,2.4vw,32px)}
-.oferta{display:grid;gap:14px;justify-items:start;min-width:min(100%,330px)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--accent);color:var(--accent-ink)}
+.hero .foto{position:relative;flex:1 1 auto;min-height:52svh;overflow:hidden;background:#1b1a17}
+.hero .foto img{position:absolute;inset:0;object-position:50% 38%}
+.hero .velo{position:absolute;inset:0 0 auto 0;height:150px;pointer-events:none;/* taste-skill-ignore: velo neutro bajo la barra */background:linear-gradient(to bottom,rgba(12,12,10,.55) 0%,rgba(12,12,10,0) 100%)}
+.hero .txt{width:100%;padding:clamp(20px,3.4vh,36px) var(--m) clamp(18px,3vh,30px);display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:end}
+h1{font-size:clamp(2.25rem,1rem + 4.6vw,5.25rem);line-height:.98;letter-spacing:-.04em;max-width:16ch}
+.hero .sub{font-size:var(--lead);line-height:1.32;max-width:44ch;margin-top:clamp(12px,1.6vw,20px)}
+.oferta{display:grid;gap:10px;justify-items:start;min-width:min(100%,340px)}
 .oferta .precio{font-size:var(--head);line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .oferta .precio small{font-size:var(--lead);letter-spacing:-.01em;margin-left:.35em}
 .oferta p{font-size:var(--body);line-height:1.4;max-width:30ch}
 .oferta .btn{width:100%}
-.hero .pie{position:absolute;right:var(--m);top:84px;font-size:var(--small)}
+.hero .pie{position:absolute;right:var(--m);top:84px;font-size:var(--small);color:#fff}
 @media(max-width:860px){
-  .hero{min-height:0;display:block;background:var(--accent);color:var(--accent-ink)}
-  .hero .foto{position:relative;height:44svh;min-height:300px}
-  .hero .foto img{object-position:68% 50%}
-  .hero .velo{bottom:auto;height:44svh;min-height:300px;/* taste-skill-ignore */background:linear-gradient(to bottom,rgba(12,12,10,.55) 0%,rgba(12,12,10,0) 28%)}
+  .hero{min-height:0;display:block}
+  .hero .foto{height:44svh;min-height:300px}
+  .hero .foto img{object-position:50% 60%}
   .hero .txt{grid-template-columns:1fr;gap:20px;padding:24px var(--m) 18px}
   .hero .sub{margin-top:12px}
-  .hero .pie{position:static;display:block;padding:0 var(--m) 28px}
+  .hero .pie{position:static;display:block;padding:0 var(--m) 28px;color:inherit}
 }
 
 /* ---------- secciones ---------- */
@@ -128,9 +127,9 @@ figcaption{color:var(--muted);margin-top:12px}
 .llega .lead{grid-column:1/7;font-size:var(--lead);line-height:1.34;margin-top:22px;max-width:36ch}
 .et1{grid-column:1/8;margin-top:clamp(48px,6vw,88px)}
 .et1 .figura{aspect-ratio:3/2}
-.et2{grid-column:7/11;margin-top:clamp(-260px,-14vw,-80px)}
+.et2{grid-column:9/13;margin-top:clamp(-340px,-20vw,-120px)}
 .et2 .figura{aspect-ratio:1}
-.et3{grid-column:2/7;margin-top:clamp(-160px,-8vw,-40px)}
+.et3{grid-column:4/8;margin-top:clamp(32px,4vw,64px)}
 .et3 .figura{aspect-ratio:4/5}
 .etapa p{margin-top:16px;max-width:30ch;font-size:var(--lead);line-height:1.32}
 .etapa p b{font-weight:500}
@@ -217,17 +216,15 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
 /* ---------- movimiento ---------- */
 .js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
 .js [data-r].in{opacity:1;transform:none}
-.js .figura[data-s]{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--out);transition-delay:calc(var(--i,0)*80ms)}
-.js .figura[data-s] img{transform:scale(1.14);transition:transform 1.6s var(--out);transition-delay:calc(var(--i,0)*80ms)}
-.js .figura[data-s].in{clip-path:inset(0)}
-.js .figura[data-s].in img{transform:none}
-.hero .foto img{animation:deriva 22s ease-out both}
-@keyframes deriva{from{transform:scale(1.09)}to{transform:scale(1)}}
-.casa-plano .ala{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.42);transition:transform 1.4s var(--out) .25s}
-.plano.in .casa-plano .ala{transform:none}
+.js .figura[data-s] img{clip-path:inset(0 0 100% 0);transform:scale(1.14);transition:clip-path 1.1s var(--out),transform 1.6s var(--out);transition-delay:calc(var(--i,0)*80ms)}
+.js .figura[data-s].in img{clip-path:inset(0);transform:none}
+.hero .foto img{animation:deriva 18s ease-out both}
+@keyframes deriva{from{transform:scale(1.06)}to{transform:scale(1)}}
+.js .casa-plano .ala{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.42);transition:transform 1.4s var(--out) .25s}
+.js .plano.in .casa-plano .ala{transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js [data-r],.js .figura[data-s],.js .figura[data-s] img,.casa-plano .ala{transform:none!important;clip-path:none!important;transition:opacity .3s ease!important}
+  .js [data-r],.js .figura[data-s] img,.casa-plano .ala{transform:none!important;clip-path:none!important;transition:opacity .3s ease!important}
   .hero .foto img{animation:none}
 }
 </style>
@@ -235,8 +232,7 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
 <body>
 
 <header class="hero" id="inicio">
-  <div class="foto"><img src="img/hero.jpg" alt="Casa modular de 29 m² con fachada efecto madera y carpintería negra sobre picón, al atardecer, con el Teide al fondo" width="1536" height="1024" fetchpriority="high"></div>
-  <div class="velo"></div>
+  <div class="foto"><img src="img/hero.jpg" alt="Casa modular de 29 m² con fachada efecto madera y carpintería negra sobre picón, al atardecer, con el Teide al fondo" width="1536" height="1024" fetchpriority="high"><div class="velo"></div></div>
   <div class="barra">
     <a class="marca" href="https://villasproperties.es/" aria-label="Villa's Properties, web principal">
       <img src="img/villas-logo.png" alt="" width="44" height="44">
@@ -376,7 +372,7 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
 </div></section>
 
 <section class="contacto" id="contacto" aria-labelledby="t-cta">
-  <div class="foto"><img src="img/hero.jpg" alt="" width="1536" height="1024" loading="lazy" style="object-position:20% 60%"></div>
+  <div class="foto"><img src="img/hero.jpg" alt="" width="1536" height="1024" loading="lazy" style="object-position:30% 60%"></div>
   <div class="tarjeta" data-r>
     <h2 id="t-cta">¿Te llamamos?</h2>
     <p>Déjanos tu teléfono y te mandamos el catálogo. Tú decides si seguimos: sin llamadas insistentes.</p>
@@ -418,6 +414,9 @@ footer .legal{font-size:var(--small);color:#cfd2c4;line-height:1.55;margin-top:1
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     els.forEach(function(e){io.observe(e);});
   } else els.forEach(function(e){e.classList.add('in');});
+  /* red de seguridad: nada se queda oculto si el observador falla */
+  function red(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*1.05&&r.bottom>-50)e.classList.add('in');});}
+  addEventListener('scroll',red,{passive:true});addEventListener('load',red);setTimeout(red,800);
 
   /* precio con o sin IGIC */
   var pvp=document.getElementById('pvp'),nota=document.getElementById('pvp-nota'),tar=document.getElementById('tarifa'),cur=11900;
