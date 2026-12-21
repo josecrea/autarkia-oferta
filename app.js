@@ -11,10 +11,12 @@ const playSafe = video => { const p = video.play(); if (p && p.catch) p.catch(()
 function applyMotion() {
  document.body.classList.toggle('motion-paused', motionPaused);
  motionButton.setAttribute('aria-pressed', String(motionPaused));
- motionButton.innerHTML = motionPaused ? 'Activar movimiento <span aria-hidden="true">▶</span>' : 'Pausar movimiento <span aria-hidden="true">Ⅱ</span>';
- if (motionPaused || document.hidden) {hero.pause(); tour.pause();} else if (!$('#film-dialog').open) {if (hero.getBoundingClientRect().bottom > 0) playSafe(hero); if(tourRequested) playSafe(tour);}
+ motionButton.innerHTML = hero.ended ? 'Repetir película <span aria-hidden="true">↻</span>' : motionPaused ? 'Activar movimiento <span aria-hidden="true">▶</span>' : 'Pausar movimiento <span aria-hidden="true">Ⅱ</span>';
+ if (motionPaused || document.hidden) {hero.pause(); tour.pause();} else if (!$('#film-dialog').open) {if (!hero.ended && hero.getBoundingClientRect().bottom > 0) playSafe(hero); if(tourRequested) playSafe(tour);}
 }
-motionButton.addEventListener('click',()=> {motionPaused=!motionPaused;applyMotion();});
+motionButton.addEventListener('click',()=> {if(hero.ended){hero.currentTime=0;motionPaused=false;}else{motionPaused=!motionPaused;}applyMotion();});
+hero.addEventListener('ended',()=>{motionButton.innerHTML='Repetir película <span aria-hidden="true">↻</span>';});
+hero.addEventListener('timeupdate',()=>{const t=hero.currentTime;$('#hero-scene').textContent=t<4.8||t>hero.duration-4.8?'RECREACIÓN DEL MODELO EN TENERIFE':'GRABACIONES REALES · EN FÁBRICA';});
 reduced.addEventListener('change',e=>{motionPaused=e.matches;applyMotion();});
 applyMotion();
 document.addEventListener('visibilitychange',applyMotion);
@@ -22,7 +24,7 @@ if ('IntersectionObserver' in window) {
  const reveals = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');reveals.unobserve(e.target);}}),{threshold:.1});
  document.documentElement.classList.add('motion-ready');
  $$('.reveal').forEach(e=>reveals.observe(e));
- const heroObserver = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!motionPaused&&!document.hidden&&!$('#film-dialog').open)playSafe(hero);else hero.pause();}));heroObserver.observe(hero);
+ const heroObserver = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!hero.ended&&!motionPaused&&!document.hidden&&!$('#film-dialog').open)playSafe(hero);else hero.pause();}));heroObserver.observe(hero);
  const tourObserver = new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)tour.pause();}),{threshold:.15});tourObserver.observe(tour);
 }
 let ticking=false;
